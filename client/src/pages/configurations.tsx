@@ -5,9 +5,12 @@ import { CodeBlock } from "@/components/code-block";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { FileCode, Router, Network, Server } from "lucide-react";
+import { useConfigurations } from "@/hooks/use-network-data";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Configurations() {
   const [activeCategory, setActiveCategory] = useState("routers");
+  const { data: configurationsData = [], isLoading } = useConfigurations();
 
   const configurations = {
     routers: [

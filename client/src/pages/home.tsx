@@ -3,8 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Network, Server, Shield, Database, Wifi, Download, ArrowRight, Building2, Factory, Store, HardDrive } from "lucide-react";
+import { useNetworkStats, useNetworkLocations } from "@/hooks/use-network-data";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
+  const { data: networkStats, isLoading: statsLoading } = useNetworkStats();
+  const { data: networkLocations = [], isLoading: locationsLoading } = useNetworkLocations();
+
   const locations = [
     {
       id: "hq",
@@ -89,13 +94,37 @@ export default function Home() {
               Professional network infrastructure design showcasing enterprise-grade networking with VLANs, routing protocols, security configurations, and multi-location connectivity
             </p>
             <div className="mb-8 flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-muted-foreground">
-              <span data-testid="stat-locations">4 Locations</span>
-              <span className="text-border">•</span>
-              <span data-testid="stat-vlans">5 VLANs</span>
-              <span className="text-border">•</span>
-              <span data-testid="stat-devices">36+ Network Devices</span>
-              <span className="text-border">•</span>
-              <span data-testid="stat-configs">20+ Configurations</span>
+              {statsLoading ? (
+                <>
+                  <Skeleton className="h-5 w-24" />
+                  <span className="text-border">•</span>
+                  <Skeleton className="h-5 w-20" />
+                  <span className="text-border">•</span>
+                  <Skeleton className="h-5 w-32" />
+                  <span className="text-border">•</span>
+                  <Skeleton className="h-5 w-28" />
+                </>
+              ) : networkStats ? (
+                <>
+                  <span data-testid="stat-locations">{networkStats.totalLocations} Locations</span>
+                  <span className="text-border">•</span>
+                  <span data-testid="stat-vlans">{networkStats.totalVLANs} VLANs</span>
+                  <span className="text-border">•</span>
+                  <span data-testid="stat-devices">{networkStats.totalDevices}+ Network Devices</span>
+                  <span className="text-border">•</span>
+                  <span data-testid="stat-configs">{networkStats.configuredRouters + networkStats.configuredSwitches}+ Configurations</span>
+                </>
+              ) : (
+                <>
+                  <span data-testid="stat-locations">4 Locations</span>
+                  <span className="text-border">•</span>
+                  <span data-testid="stat-vlans">5 VLANs</span>
+                  <span className="text-border">•</span>
+                  <span data-testid="stat-devices">36+ Network Devices</span>
+                  <span className="text-border">•</span>
+                  <span data-testid="stat-configs">20+ Configurations</span>
+                </>
+              )}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/network-design">
