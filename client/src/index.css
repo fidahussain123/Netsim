@@ -43,9 +43,9 @@
   --chart-3: 180 65% 42%;
   --chart-4: 225 70% 45%;
   --chart-5: 240 60% 48%;
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: 'Inter', sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-mono: 'JetBrains Mono', monospace;
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(210 6% 15% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(210 6% 15% / 0.00);
@@ -215,6 +215,14 @@
   .no-default-hover-elevate {}
 
   .no-default-active-elevate {}
+
+  /* Background grid pattern for hero sections */
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
 
 
   /**
